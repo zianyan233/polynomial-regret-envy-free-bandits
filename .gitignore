@@ -1,0 +1,12 @@
+.codex-tasks/
+lean/.lake/
+*.aux
+*.out
+*.log
+!lean/build.log
+!verify.log
+*.toc
+*.fls
+*.fdb_latexmk
+__pycache__/
+.venv/

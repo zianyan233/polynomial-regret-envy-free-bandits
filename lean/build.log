@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4949adda4e9edea65879ce89cb3a3119a89bb4022e2693152623d983ae8ac066  Envy.lean
+df4770b8bf3c29dec9c4f1c81888ab8b22bd789299d24eaa4b1be6e1b98428e0  lake-manifest.json
+ℹ [1565/1566] Built Envy (3.5s)
+info: Envy.lean:676:0: 'Envy.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:677:0: 'Envy.potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:678:0: 'Envy.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:679:0: 'Envy.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:680:0: 'Envy.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:681:0: 'Envy.optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:682:0: 'Envy.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:683:0: 'Envy.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Envy.lean:684:0: 'Envy.two_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1566 jobs).
+Checking declarations with warnings as errors
+'Envy.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envy.two_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  9 axiom reports, standard axioms only

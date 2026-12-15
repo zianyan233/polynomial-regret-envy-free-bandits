@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{14,77,93}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Polynomial Player Dependence for Envy-Free Bandit Allocation},pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EF}{\mathrm{EF}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Reg}{\operatorname{Reg}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Polynomial Player Dependence for\\ Envy-Free Bandit Allocation}
+\author{Yuanhongde Wang}
+\date{Independent preprint $\cdot$ December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the question of Procaccia, Schiffer and Zhang (NeurIPS 2024,
+\S6) about the dependence of regret on the number of players under
+envy-freeness in expectation. With $n$ players and $m$ types, our
+high-probability regret bound is
+$\widetilde O(n^{5/3}m^{4/3}T^{2/3})$ in their unscaled welfare units,
+for fixed positive mean bounds and noise scale. The main estimate is
+deterministic. Starting from any envy-free benchmark, we cap the value
+of every bundle to each player and penalize the sum of pairwise bundle
+distances. Averaging with a permutation of the rows yields all the
+cycle inequalities needed to pay for robustness by adding small
+uniform shares and rescaling. The construction also covers ties and
+coincident valuation directions.
+\end{abstract}
+
+\section{Question and guarantee}
+In the bandit model of Procaccia, Schiffer and Zhang
+\cite[\S\S2,4,6]{PSZ}, their explore-then-commit bound for envy-freeness
+has an exponential coefficient in $n$. They explicitly ask whether the
+regret can have polynomial dependence on $n$. We preserve the time exponent
+and the joint high-probability requirement. The subsequent work of
+Schiffer and Zhang \cite{SZ} obtains a square-root time dependence for
+proportionality with normalized values and gives a lower bound for
+envy-freeness even with that normalization. Here we allow unequal row sums.
+
+There are $n$ players, $m$ types and $T$ rounds, all positive integers.
+The unknown mean matrix $u$ belongs to $[a,b]^{n\times m}$ with
+$0<a\le b$ known. Before the next independent uniform type is revealed,
+the rule selects a nonnegative matrix $X$ whose columns sum to one.
+On seeing type $k$ the rule samples a recipient from column $k$ and
+observes only that recipient's value. Conditional on type, the fresh
+values are independent as in \cite{PSZ}. We write $\sigma>0$ for a
+common sub-Gaussian parameter, so each centered observation has moment
+generating function at $t$ at most $\exp(\sigma^2t^2/2)$. We give choices of parameters
+for known and unknown noise scale.
+
+Write $X_i$ for a row (a bundle), and put
+\[
+ W_u(X)=\sum_i u_i\cdot X_i,\qquad
+ X\in\EF(u)\quad\Longleftrightarrow\quad
+ u_i\cdot X_i\ge u_i\cdot X_j\quad\text{for all }i,j
+\]
+for valid allocations. Let $Y$ maximize $W_u$ over $\EF(u)$, a nonempty
+compact set containing the uniform rule $U_{ik}=1/n$. Following
+\cite[Definition 3]{PSZ} we use
+$\Reg_T=\sum_{t=1}^T(W_u(Y)-W_u(X_t))$ without dividing by $m$.
+The welfare is evaluated on conditional allocation probabilities.
+
+\begin{theorem}\label{thm:online}
+Put
+\begin{align*}
+ L&=\log(4nmT),&
+ C&=2+2(b/a)(1+b/a)(2n+3n^2),\\
+ H&=nmL\max\{8,(2Cd/b)^2\},&
+ F&=(HT^2)^{1/3}.
+\end{align*}
+For any $d\ge\sigma$, the rule in Section~\ref{sec:rule} satisfies, on
+a single event of probability at least $1-1/T$,
+\[
+ X_t\in\EF(u)\quad(1\le t\le T),\qquad
+ \Reg_T\le mb\min\{T,1+2F\}.
+\]
+Taking $d=\sqrt L$ requires no noise parameter and gives the same
+guarantee whenever $L\ge\sigma^2$, in particular for all sufficiently
+large $T$ as in \cite[Appendix D, (14)]{PSZ}.
+\end{theorem}
+
+For fixed $a,b,\sigma$, the latter choice gives
+$O_{a,b,\sigma}(n^{5/3}m^{4/3}T^{2/3}L^{2/3})$ in its stated range.
+If a common scale bound is known, $L^{1/3}$ suffices for every horizon.
+The main issue is to keep the welfare loss linear in the estimation
+error even at a boundary point where many envy inequalities bind.
+
+\section{A robust comparison allocation}\label{sec:repair}
+Normalize the true rows by $R_i=\sum_k u_{ik}$ and $v_i=u_i/R_i$.
+Only comparisons are normalized. Welfare always uses $u$. For $X$ define
+\[
+ D_{ij}(X)=\norm{X_i-X_j}_1,\qquad P(X)=\sum_{i,j}D_{ij}(X).
+\]
+Both orders of every pair are counted. For every allocation,
+$D_{ij}(X)\le m$ and $P(X)\le 2nm$, since
+$\sum_i\norm{X_i}_1=m$.
+
+\begin{lemma}[Midpoint inequality]\label{lem:mid}
+Let $\pi$ be any permutation and let $M_i=(X_i+X_{\pi(i)})/2$.
+Then
+\[
+ P(M)+\sum_i D_{i,\pi(i)}(X)\le P(X).
+\]
+\end{lemma}
+\begin{proof}
+For $i\ne j$, the crossed pairing in the triangle inequality gives
+\[
+ 2\norm{M_i-M_j}_1\le
+ \norm{X_i-X_{\pi(j)}}_1+\norm{X_{\pi(i)}-X_j}_1 .
+\]
+Summed over all ordered pairs, the right side is $2P(X)$.
+The terms $i=j$ contribute zero on the left and
+$2\sum_i D_{i,\pi(i)}(X)$ on the right. Omitting them proves the claim.
+\end{proof}
+
+\begin{theorem}[Robust comparison]\label{thm:rob}
+Let $Y$ be any allocation in $\EF(u)$ and $r\ge0$. There is a single
+allocation $A$ that is envy-free for every matrix $q$ of probability
+rows satisfying $\norm{q_i-v_i}_\infty\le r$ for every $i$. It satisfies
+\begin{equation}\label{eq:rob}
+ W_u(Y)-W_u(A)\le mb\,r\,m(2n+3n^2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{Bundle caps.}
+For an allocation $X$, put $g_{ij}(X)=v_i\cdot(Y_i-X_j)$.
+Restrict to the compact set $\cD$ of allocations with all
+$g_{ij}(X)\ge0$. This set contains $Y$. Its constraints apply to
+every bundle, so it is closed under row permutations and averaging.
+Choose a minimizer $X$ on $\cD$ of
+\[
+ G(X)+rP(X),\qquad G(X)=\sum_i g_{ii}(X).
+\]
+Abbreviate $g_{ij}=g_{ij}(X)$, $G=G(X)$ and $D_{ij}=D_{ij}(X)$.
+Comparison with $Y$ gives
+\begin{equation}\label{eq:loss}
+ 0\le G\le G+rP(X)\le rP(Y)\le 2nmr.
+\end{equation}
+The caps prevent positive and negative terms from cancelling in $G$.
+
+\medskip\noindent
+\textbf{Cycle inequalities.}
+For each permutation $\pi$ use $M$ of Lemma~\ref{lem:mid} as a competitor.
+Since $G(M)=(G+\sum_i g_{i,\pi(i)})/2$, optimality implies
+\[
+ \sum_i (g_{ii}-g_{i,\pi(i)})
+ \le 2r(P(M)-P(X))\le -2r\sum_i D_{i,\pi(i)}.
+\]
+Define directed edge weights
+\[
+ w_{ij}=g_{ii}-g_{ij}+rD_{ij}
+       =v_i\cdot(X_j-X_i)+rD_{ij}.
+\]
+Thus $\sum_i w_{i,\pi(i)}\le0$. Since $w_{ii}=0$, using a single
+cycle and fixing all remaining vertices proves that no simple directed
+cycle has positive weight.
+
+\medskip\noindent
+\textbf{Uniform shares.}
+Let $s_i$ be the greatest weight of a simple path starting at $i$,
+including the empty path. Prepending $i\to j$ to a maximizing path
+from $j$ and deleting any resulting cycle gives
+\begin{equation}\label{eq:path}
+ s_i\ge w_{ij}+s_j.
+\end{equation}
+A simple path uses each tail at most once. Since
+$w_{ij}\le g_{ii}+rm$ with nonnegative upper bounds,
+\[
+ 0\le s_i\le G+nrm\le3nmr,\qquad
+ S:=\sum_i s_i\le3n^2mr .
+\]
+Define $A_i=(X_i+s_i\one)/(1+S)$. Every entry is nonnegative and
+each column sums to one. Whenever $q_i$ is as in the theorem,
+\begin{align*}
+ (1+S)q_i\cdot(A_j-A_i)
+ &= q_i\cdot(X_j-X_i)+s_j-s_i\\
+ &\le v_i\cdot(X_j-X_i)+rD_{ij}+s_j-s_i\le0
+\end{align*}
+by \eqref{eq:path}. The equality uses $q_i\cdot\one=1$.
+In particular the uncertainty cost is measured on $X_j-X_i$,
+before adding the uniform shares.
+
+\medskip\noindent
+\textbf{Welfare.}
+$W_u(Y)-W_u(X)=\sum_i R_i g_{ii}\le mbG$.
+Also $W_u(X)\le (1+S)W_u(A)$ and $W_u(A)\le mb$. Hence the loss
+is at most $mb(G+S)$, proving \eqref{eq:rob}.
+\end{proof}
+
+\section{The confidence box and the online rule}\label{sec:rule}
+Let $p$ be an estimate clipped entrywise to $[a,b]$, and set
+\[
+ \cC=\{q\in[a,b]^{n\times m}: |q_{ik}-p_{ik}|\le\eps\text{ for all }i,k\}.
+\]
+The commitment $Z$ maximizes $W_p(Z)$ over allocations that belong
+to $\EF(q)$ for every $q\in\cC$. Uniform allocation is feasible.
+This is a polynomial-size LP. In each comparison of $i$ with $j$, let
+$\ell_{ik}=\max\{a,p_{ik}-\eps\}$ and $h_{ik}=\min\{b,p_{ik}+\eps\}$.
+Introduce free variables $z_{ijk}$ with
+\[
+ z_{ijk}\le \ell_{ik}(Z_{ik}-Z_{jk}),\quad
+ z_{ijk}\le h_{ik}(Z_{ik}-Z_{jk}),\quad \sum_k z_{ijk}\ge0.
+\]
+Indeed the minimum over a box is the sum of the coordinate minima.
+A maximizer exists by compactness of the allocation set and closedness
+of the constraints. Ties may be resolved by successive lexicographic
+optimization of the entries of $Z$. Equivalently one may enumerate the
+vertices of the allocation polytope in its finite corner description
+to see directly that a measurable selector exists.
+
+\begin{lemma}\label{lem:commit}
+If $u\in\cC$, then $Z\in\EF(u)$ and
+$W_u(Y)-W_u(Z)\le m C\eps$, with $C$ from Theorem~\ref{thm:online}.
+\end{lemma}
+\begin{proof}
+For each $q\in\cC$ write $Q_i=\sum_k q_{ik}$. We have
+$|Q_i-R_i|\le 2m\eps$, $Q_i\ge ma$, and $v_{ik}\le b/(ma)$. Thus
+\[
+ Q_i\left|\frac{q_{ik}}{Q_i}-v_{ik}\right|
+ =|q_{ik}-u_{ik}+(R_i-Q_i)v_{ik}|\le 2\eps(1+b/a).
+\]
+Apply Theorem~\ref{thm:rob} with $r=2\eps(1+b/a)/(ma)$.
+The resulting $A$ is feasible for the commitment LP, since scaling a
+player's row by a positive factor preserves comparisons. For every
+allocation $B$, $|W_p(B)-W_u(B)|\le m\eps$ by the column sums.
+Using $W_p(A)\le W_p(Z)$ and \eqref{eq:rob} gives
+\[
+ W_u(Y)-W_u(Z)
+ \le mb\,r\,m(2n+3n^2)+2m\eps=m C\eps.
+\]
+Fairness follows from $u\in\cC$.
+\end{proof}
+
+\paragraph{Rule.}
+Use the uniform allocation for $N=\min\{T,\lceil F\rceil\}$ rounds,
+with independent draws. If $N=T$, stop. Otherwise, for each player and
+type compute the empirical average of the observed values and clip it
+to $[a,b]$, using $a$ if there was no observation. Set
+\[
+ \eps=2d\sqrt{nmL/N}.
+\]
+Use the commitment $Z$ above for every remaining round. Neither $Y$
+nor the solution of the capped problem is an input to the algorithm.
+
+\begin{proof}[Proof of Theorem~\ref{thm:online}]
+The per-round regret is at most $mb$ since all means are nonnegative.
+If $N=T$, fairness is automatic and $T\le F+1$. Suppose $N<T$.
+Then $F<T$, so $H<T$ and $N\ge F\ge H\ge8nmL$.
+The exploration count for each $(i,k)$ is binomial with mean
+$N/(nm)$. Its probability of falling below half that mean is at most
+$\exp(-N/(8nm))\le e^{-L}$ by the multiplicative Chernoff bound.
+Conditional on the entire exploration schedule, the observed values
+for a pair are independent with the specified mean. When all counts
+are at least $N/(2nm)$, the two-sided sub-Gaussian bound for a given
+pair gives failure probability at most
+\[
+ 2\exp\{-N\eps^2/(4nm\sigma^2)\}\le2e^{-L}.
+\]
+Clipping cannot increase the estimation error. A union bound gives
+$u\in\cC$ except with probability at most $3nm e^{-L}=3/(4T)$.
+On the good event every round satisfies the required comparisons,
+including the rounds following any subsequent feedback. By
+Lemma~\ref{lem:commit},
+\begin{align*}
+ \Reg_T &\le mbN+2mCdT\sqrt{nmL/N}\\
+ &\le mb(F+1)+mb\sqrt{HT^2/F}=mb(1+2F).
+\end{align*}
+The trivial bound $mbT$ holds simultaneously.
+\end{proof}
+
+\paragraph{Scope.}
+The guarantee concerns the fractional allocation chosen at each
+realized history on the good event. It does not require each realized
+integral bundle to be envy-free. The power of $n$ above is an upper
+bound. No matching dependence on $n$ is claimed. The proof uses a
+distance-dependent protection term, so it need not give a polynomial
+constant for the stronger uniform-slack alternative in
+\cite[Property 2]{PSZ}.
+
+\section{A binding comparison with two players}
+Here is one of the rational tests. Take $a=1$, $b=6$, and
+$0<\eps\le 1/10^4$. Let
+\[
+ u=\begin{pmatrix}5&4\\1&2\end{pmatrix},\qquad
+ p=\begin{pmatrix}5+\eps&4-\eps\\1&2+\eps\end{pmatrix}.
+\]
+Write the first bundle as $(x,y)$, so the second is $(1-x,1-y)$.
+At the truth, player two requires $x+2y\le3/2$, and welfare is
+$3+4x+2y$. It follows that $(1,1/4)$ is optimal, as this saturates
+the bound and player one is satisfied. At this point player two
+is indifferent. The nearby admissible row $(1+\eps,2)$ makes that
+player envious.
+
+The robust optimum has first bundle $(1,(1-\eps)/4)$. Indeed the
+same nearby row forces
+$(1+\eps)x+2y\le (3+\eps)/2$. The estimated welfare has coefficients
+$4+\eps$ and $2-2\eps$ on $x,y$, so its upper bound from this
+inequality increases with $x$. At the proposed point $x=1$,
+player two's worst row is exactly $(1+\eps,2)$. Player one's
+own advantage is at least $5-4(1+\eps)/2>0$.
+The actual commitment loss is therefore $\eps/2$. For
+$\eps=10^{-4}$ the verifier obtains $1/20000$ by exact optimization.
+
+\section{Verification}
+The accompanying Lean development proves the deterministic comparison
+and commitment lemmas over arbitrary finite player and type sets. It
+includes existence of the capped minimizer, the path argument and the
+normalized perturbation estimate. The theorem \texttt{Envy.two\_phase} also
+combines both phases under the confidence event and the algebraic
+conditions on the schedule. The rational tests independently
+solve the benchmark, capped and robust programs, with primal and dual
+checks. The online concentration argument is given above.
+
+\paragraph{Disclosure.}
+This independent manuscript and its verification artifacts were
+developed with AI assistance. The venue in the question refers to the source paper. The manuscript is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{PSZ}
+A.~D. Procaccia, B.~Schiffer and S.~Zhang.
+\href{https://doi.org/10.52202/079017-0420}{Honor Among Bandits:
+No-Regret Learning for Online Fair Division}.
+\emph{Advances in Neural Information Processing Systems} 37, 2024.
+\bibitem{SZ}
+B.~Schiffer and S.~Zhang.
+\href{https://arxiv.org/abs/2501.07022}{Improved Regret Bounds for
+Online Fair Division with Bandit Learning}. AAAI, 2025.
+\end{thebibliography}
+\end{document}

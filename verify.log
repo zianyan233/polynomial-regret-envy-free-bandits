@@ -1,0 +1,13 @@
+Midpoint inequality passed on 31287 scalar vector/permutation pairs
+singleton             n=1 m=1  loss=0  sum(s)=0  commit gap=0
+one type              n=3 m=1  loss=0  sum(s)=0  commit gap=0
+identical directions  n=3 m=2  loss=0  sum(s)=0  commit gap=0
+binding envy          n=2 m=2  loss=0  sum(s)=21/20000  commit gap=1/20000
+unequal masses        n=3 m=2  loss=0  sum(s)=637/740000  commit gap=444961/19554975746
+near tie              n=3 m=2  loss=2/180003  sum(s)=0  commit gap=1/60000
+cyclic ties           n=3 m=3  loss=0  sum(s)=679/309375  commit gap=0
+duplicate rows        n=4 m=2  loss=0  sum(s)=21/20000  commit gap=0
+tight confidence      n=3 m=3  loss=0  sum(s)=0  commit gap=0
+large radius          n=3 m=2  loss=10/21  sum(s)=0  commit gap=10/3
+Schedule checks passed on 96 inputs, 52 pure exploration
+PASS  10 scenarios, 30 LPs certified by rational primal/dual equality
