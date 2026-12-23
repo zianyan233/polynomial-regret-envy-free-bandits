@@ -9,6 +9,8 @@ type: software
 license: MIT
 version: "1.0.0"
 date-released: 2026-12-15
+doi: "10.5281/zenodo.25554447"
+url: "https://doi.org/10.5281/zenodo.25554447"
 preferred-citation:
   type: unpublished
   title: "Polynomial Player Dependence for Envy-Free Bandit Allocation"
