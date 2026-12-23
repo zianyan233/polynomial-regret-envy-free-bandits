@@ -1,5 +1,7 @@
 # Polynomial Player Dependence for Envy-Free Bandit Allocation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554447.svg)](https://doi.org/10.5281/zenodo.25554447)
+
 **Yuanhongde Wang** · Independent preprint · December 15, 2026
 
 [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Source question](TARGET.md) · [Lean](lean/Envy.lean) · [Exact verification](verification/verify.py) · [Review](REVIEW.md)
